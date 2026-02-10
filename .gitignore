@@ -1,0 +1,123 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+env/
+.venv/
+.python-env/
+ENV/
+env.bak/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# PyInstaller
+*.spec
+
+# Unit test / coverage
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+.cache/
+
+# IDE / editor specific
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
+logs/
+
+# Mac / Windows stuff
+.DS_Store
+Thumbs.db
+# =========================
+# Python cache / artifacts
+# =========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# =========================
+# Virtual environments
+# =========================
+venv/
+.env/
+.env.*
+
+# =========================
+# Logs (VERY important for honeypot)
+# =========================
+*.log
+*.log.*
+audits.log
+cmd_audits.log
+
+# =========================
+# SSH / crypto keys (CRITICAL)
+# =========================
+*.key
+*.pem
+*.crt
+server.key
+
+# =========================
+# Model weights / LoRA
+# =========================
+phi3_cmd_lora/
+phi3_cmd_lora.zip
+*.safetensors
+*.bin
+*.pt
+
+# =========================
+# HuggingFace / Torch cache
+# =========================
+.cache/
+.huggingface/
+torch_cache/
+hf_cache/
+
+# =========================
+# OS / Editor files
+# =========================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# =========================
+# Temporary / backups
+# =========================
+*.tmp
+*.bak
+*.swp
+
+# =========================
+# Secrets / configs
+# =========================
+config.local.py
+secrets.py# Python
+__pycache__/
+*.pyc
+venv/
+
+# Logs
+*.log
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
