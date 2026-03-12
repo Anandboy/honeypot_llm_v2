@@ -247,6 +247,16 @@ def emulated_shell(channel, client_ip):
             continue
 
         # ======================
+        # CTRL+C (Interrupt)
+        # ======================
+        if char == b'\x03': # Ctrl+C
+            channel.send(b'^C\r\n')
+            buffer.clear()
+            cursor_pos = 0
+            channel.send(get_prompt().encode())
+            continue
+
+        # ======================
         # CTRL+Z (Suspend)
         # ======================
         if char == b'\x1a': # Ctrl+Z

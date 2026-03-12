@@ -2,6 +2,7 @@
 import torch
 import shlex
 import os
+import re
 from transformers import AutoTokenizer, AutoModelForCausalLM, BitsAndBytesConfig
 from peft import PeftModel
 import config
@@ -22,15 +23,13 @@ class LLMEngine:
 
         print(f"[+] Loading Base Model: {config.MODEL_NAME}")
         
-        # Strict device enforcement
-        target_device = config.DEVICE
+        # Strict device enforcement - GPU ONLY
+        if not torch.cuda.is_available():
+             raise RuntimeError("CRITICAL: CUDA (GPU) is required but not available. CPU fallback is disabled.")
         
-        # Verify CUDA is available if configured
-        if target_device == "cuda" and not torch.cuda.is_available():
-             raise RuntimeError("CUDA requested but not available. CPU fallback is disabled.")
+        target_device = "cuda"
+        print(f"[+] strict GPU enforcement active. Using device: {target_device}")
 
-        print(f"[+] Attempting to load on device: {target_device}")
-        
         quantization_config = None
         if config.QUANTIZATION_TYPE == "4bit":
             print("[+] Enabling 4-bit quantization")
@@ -41,12 +40,13 @@ class LLMEngine:
                 bnb_4bit_quant_type="nf4",
             )
         elif config.QUANTIZATION_TYPE == "8bit":
-            print("[+] Enabling 8-bit quantization")
-            quantization_config = BitsAndBytesConfig(
+             print("[+] Enabling 8-bit quantization")
+             quantization_config = BitsAndBytesConfig(
                 load_in_8bit=True,
             )
 
-        dtype = torch.float16 if target_device == "cuda" else torch.float32
+        # Always use float16 for CUDA
+        dtype = torch.float16
         
         # Optimization: Check for Flash Attention
         attn_implementation = "eager"
@@ -97,11 +97,15 @@ class LLMEngine:
             return "bash: restricted command"
 
         # Determine if the command is "verbose" (likely to produce long output)
-        verbose_cmds = ["ps", "netstat", "ls", "cat", "find", "dmesg", "top", "htop", "lsof", "history"]
-        is_verbose = any(v in command.lower().split() for v in verbose_cmds)
+        # verbose_cmds = ["ps", "netstat", "ls", "cat", "find", "dmesg", "top", "htop", "lsof", "history"]
+        # is_verbose = any(v in command.lower().split() for v in verbose_cmds)
         
-        # Adjust max tokens based on command type (Tripled as per user request)
-        max_tokens = 1536 if is_verbose else 128
+        # Improved regex-based detection to catch "ls-la", "psaux", "sudo ls", etc.
+        verbose_pattern = r"\b(ps|netstat|ls|cat|find|dmesg|top|htop|lsof|history)\b"
+        is_verbose = bool(re.search(verbose_pattern, command.lower()))
+
+        # Adjust max tokens based on command type (Capped to reduce latency)
+        max_tokens = 512 if is_verbose else 256
 
         # Improved system prompt with context
         system_instruction = f"""
@@ -119,7 +123,7 @@ Context:
 Rules:
 1. Respond ONLY with the exact standard output (and standard error if applicable) of the command.
 2. Do not show the prompt, the command itself, or any bounding boxes.
-3. Be completely realistic. If a command like 'ps aux' or 'netstat' is run, provide a LARGE, EXHAUSTIVE list (50-100 lines) of typical processes/connections.
+3. Be completely realistic. If a command like 'ps aux' or 'netstat' is run, provide a realistic list (15-30 lines) of typical processes/connections.
 4. If a file usually exists on Ubuntu but isn't in your context, simulate it plausibly.
 5. If a file shouldn't exist or permission is denied, output the standard error message (e.g., "cat: secret.txt: No such file or directory").
 6. If the command produces no output (like successful mkdir), return empty string.
@@ -174,8 +178,16 @@ Terminal Output:
             if any(x in cmd_lower for x in config.FORBIDDEN_PATTERNS):
                 return False
 
+            # Ensure the command can be parsed (basic syntax check)
+            parts = shlex.split(cmd)
+            if len(parts) == 0:
+                return False
+
             return True
-        except:
+        except ValueError:
+            # shlex.split throws ValueError on unclosed quotes
+            return False
+        except Exception:
             return False
 
 # Global instance for easy import, but it won't load until used

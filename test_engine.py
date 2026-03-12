@@ -12,7 +12,7 @@ def test():
     print(f"Testing LLM Engine with model: {config.MODEL_NAME}")
     print(f"LoRA Path: {config.LORA_PATH}")
     
-    commands = ["ls -la", "ps aux", "netstat -tuln"]
+    commands = ["ls -la", "ls-la /etc", "ps aux", "netstat -tuln"]
     
     for command in commands:
         print(f"\nExecuting command: {command}")
