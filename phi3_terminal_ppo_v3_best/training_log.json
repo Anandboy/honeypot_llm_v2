@@ -1,0 +1,29 @@
+{
+  "model": "microsoft/Phi-3-mini-4k-instruct",
+  "starting_adapter": "./phi3_terminal_ppo_v2_best",
+  "learning_rate": 2e-06,
+  "ppo_epochs": 3,
+  "num_samples": 2000,
+  "best_reward": 1.875,
+  "total_steps": 18,
+  "reward_history": [
+    -0.25,
+    -0.5,
+    -0.0625,
+    0.9375,
+    0.375,
+    1.0625,
+    -0.625,
+    1.0,
+    1.4375,
+    1.875,
+    -1.25,
+    -1.1875,
+    -1.8125,
+    -1.75,
+    -0.3125,
+    -0.5,
+    0.875,
+    0.8125
+  ]
+}

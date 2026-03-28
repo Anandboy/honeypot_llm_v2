@@ -17,7 +17,7 @@ from reward_modeling import RewardModel
 MODEL_NAME = "microsoft/Phi-3-mini-4k-instruct"
 # Path to the SFT adapter we trained previously
 SFT_ADAPTER_PATH = "./phi3_terminal_adapter" 
-OUTPUT_DIR = "./phi3_terminal_ppo"
+OUTPUT_DIR = "./phi3_terminal_ppo_final"
 
 # PPO Config (Hyperparameters from user request)
 # Based on inspection, we use valid args only.

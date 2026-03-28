@@ -1,15 +1,14 @@
-# Python bytecode
+# Python
 __pycache__/
 *.py[cod]
 *.pyo
+*.pyd
 
 # Virtual environments
 venv/
-env/
 .venv/
-.python-env/
+env/
 ENV/
-env.bak/
 
 # Distribution / packaging
 build/
@@ -17,107 +16,43 @@ dist/
 *.egg-info/
 .eggs/
 
-# PyInstaller
-*.spec
-
-# Unit test / coverage
-htmlcov/
-.tox/
-.nox/
-coverage.xml
-.cache/
-
-# IDE / editor specific
+# IDE / Editor specific
 .vscode/
 .idea/
 *.swp
-
-# Logs
-*.log
-logs/
-
-# Mac / Windows stuff
+*.swo
 .DS_Store
 Thumbs.db
-# =========================
-# Python cache / artifacts
-# =========================
-__pycache__/
-*.py[cod]
-*.pyo
-*.pyd
 
-# =========================
-# Virtual environments
-# =========================
-venv/
-.env/
-.env.*
-
-# =========================
-# Logs (VERY important for honeypot)
-# =========================
+# Logs & Audit data (CRITICAL for Honeypot)
 *.log
 *.log.*
 audits.log
 cmd_audits.log
+data/interactions.jsonl
+*.jsonl
 
-# =========================
-# SSH / crypto keys (CRITICAL)
-# =========================
+# Security / Crypto keys (CRITICAL)
 *.key
 *.pem
 *.crt
 server.key
 
-# =========================
-# Model weights / LoRA
-# =========================
-phi3_cmd_lora/
-phi3_cmd_lora.zip
-*.safetensors
-*.bin
-*.pt
-
-# =========================
-# HuggingFace / Torch cache
-# =========================
+# Model weight caches / Large files
 .cache/
 .huggingface/
 torch_cache/
 hf_cache/
+*.safetensors
+*.bin
+*.pt
 
-# =========================
-# OS / Editor files
-# =========================
-.DS_Store
-Thumbs.db
-.vscode/
-.idea/
-
-# =========================
 # Temporary / backups
-# =========================
 *.tmp
 *.bak
-*.swp
+*~
 
-# =========================
-# Secrets / configs
-# =========================
-config.local.py
-secrets.py# Python
-__pycache__/
-*.pyc
-venv/
-
-# Logs
-*.log
-
-# OS junk
-.DS_Store
-Thumbs.db
-
-# IDE files
-.vscode/
-.idea/
+# Project specific results (Optional: uncomment if you don't want to push models)
+# phi3_terminal_adapter/
+# phi3_terminal_ppo_v2_best/
+# phi3_terminal_ppo_final_best/

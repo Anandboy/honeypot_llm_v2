@@ -485,17 +485,18 @@ class ShellEmulator:
 
         # ========== System Info Commands ==========
         if cmd == "uname":
-            if "-a" in flags or "--all" in flags:
-                return "Linux linux-server 5.15.0-91-generic #101-Ubuntu SMP Tue Nov 14 13:30:08 UTC 2023 x86_64 x86_64 x86_64 GNU/Linux"
-            if "-r" in flags:
-                return "5.15.0-91-generic"
-            if "-n" in flags:
-                return config.HOSTNAME
-            if "-s" in flags:
-                return "Linux"
-            if "-m" in flags:
-                return "x86_64"
-            return "Linux"
+            return None # Fallback to LLM
+            # if "-a" in flags or "--all" in flags:
+            #     return "Linux linux-server 5.15.0-91-generic #101-Ubuntu SMP Tue Nov 14 13:30:08 UTC 2023 x86_64 x86_64 x86_64 GNU/Linux"
+            # if "-r" in flags:
+            #     return "5.15.0-91-generic"
+            # if "-n" in flags:
+            #     return config.HOSTNAME
+            # if "-s" in flags:
+            #     return "Linux"
+            # if "-m" in flags:
+            #     return "x86_64"
+            # return "Linux"
 
         if cmd == "hostname":
             return config.HOSTNAME
@@ -504,7 +505,8 @@ class ShellEmulator:
             return "Mon Nov 14 13:30:08 UTC 2023"
 
         if cmd == "uptime":
-            return " 13:30:08 up 3 days, 17:24,  2 users,  load average: 0.34, 0.22, 0.18"
+            return None # Fallback to LLM
+            # return " 13:30:08 up 3 days, 17:24,  2 users,  load average: 0.34, 0.22, 0.18"
 
         if cmd == "cal":
             return (
@@ -523,24 +525,26 @@ class ShellEmulator:
 
         # ========== Resource / Disk Commands ==========
         if cmd == "df":
-            return (
-                "Filesystem      Size  Used Avail Use% Mounted on\n"
-                "udev            3.9G     0  3.9G   0% /dev\n"
-                "tmpfs           799M  1.2M  798M   1% /run\n"
-                "/dev/sda1        49G   18G   29G  39% /\n"
-                "tmpfs           3.9G     0  3.9G   0% /dev/shm\n"
-                "tmpfs           5.0M  4.0K  5.0M   1% /run/lock\n"
-                "tmpfs           3.9G     0  3.9G   0% /sys/fs/cgroup\n"
-                "/dev/sda2       976M  147M  763M  17% /boot\n"
-                "tmpfs           799M     0  799M   0% /run/user/1001"
-            )
+            return None # Fallback to LLM
+            # return (
+            #     "Filesystem      Size  Used Avail Use% Mounted on\n"
+            #     "udev            3.9G     0  3.9G   0% /dev\n"
+            #     "tmpfs           799M  1.2M  798M   1% /run\n"
+            #     "/dev/sda1        49G   18G   29G  39% /\n"
+            #     "tmpfs           3.9G     0  3.9G   0% /dev/shm\n"
+            #     "tmpfs           5.0M  4.0K  5.0M   1% /run/lock\n"
+            #     "tmpfs           3.9G     0  3.9G   0% /sys/fs/cgroup\n"
+            #     "/dev/sda2       976M  147M  763M  17% /boot\n"
+            #     "tmpfs           799M     0  799M   0% /run/user/1001"
+            # )
 
         if cmd == "free":
-            return (
-                "               total        used        free      shared  buff/cache   available\n"
-                "Mem:           7.8Gi       2.1Gi       2.7Gi       312Mi       3.0Gi       5.2Gi\n"
-                "Swap:          4.0Gi          0B       4.0Gi"
-            )
+            return None # Fallback to LLM
+            # return (
+            #     "               total        used        free      shared  buff/cache   available\n"
+            #     "Mem:           7.8Gi       2.1Gi       2.7Gi       312Mi       3.0Gi       5.2Gi\n"
+            #     "Swap:          4.0Gi          0B       4.0Gi"
+            # )
 
         if cmd == "lsblk":
             return (
@@ -606,40 +610,41 @@ class ShellEmulator:
             return ""
 
         if cmd == "netstat":
-            if "-tuln" in flags or ("-t" in flags and "-u" in flags and "-l" in flags and "-n" in flags):
-                return (
-                    "Active Internet connections (only servers)\n"
-                    "Proto Recv-Q Send-Q Local Address           Foreign Address         State\n"
-                    "tcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN\n"
-                    "tcp        0      0 0.0.0.0:80              0.0.0.0:*               LISTEN\n"
-                    "tcp        0      0 0.0.0.0:443             0.0.0.0:*               LISTEN\n"
-                    "tcp        0      0 127.0.0.1:3306          0.0.0.0:*               LISTEN\n"
-                    "tcp6       0      0 :::22                   :::*                    LISTEN\n"
-                    "tcp6       0      0 :::80                   :::*                    LISTEN\n"
-                    "udp        0      0 0.0.0.0:68              0.0.0.0:*\n"
-                    "udp        0      0 127.0.0.53:53           0.0.0.0:*"
-                )
-            # netstat -an
-            return (
-                "Active Internet connections (servers and established)\n"
-                "Proto Recv-Q Send-Q Local Address           Foreign Address         State\n"
-                "tcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN\n"
-                "tcp        0      0 0.0.0.0:80              0.0.0.0:*               LISTEN\n"
-                "tcp        0      0 0.0.0.0:443             0.0.0.0:*               LISTEN\n"
-                "tcp        0      0 127.0.0.1:3306          0.0.0.0:*               LISTEN\n"
-                "tcp        0      0 192.168.1.10:22         192.168.1.100:52341     ESTABLISHED\n"
-                "tcp        0      0 192.168.1.10:80         192.168.1.50:43210      TIME_WAIT\n"
-                "tcp        0      0 192.168.1.10:22         10.0.0.5:55555          ESTABLISHED\n"
-                "tcp6       0      0 :::22                   :::*                    LISTEN\n"
-                "tcp6       0      0 :::80                   :::*                    LISTEN\n"
-                "udp        0      0 0.0.0.0:68              0.0.0.0:*\n"
-                "udp        0      0 127.0.0.53:53           0.0.0.0:*\n"
-                "Active UNIX domain sockets (servers and established)\n"
-                "Proto RefCnt Flags       Type       State         I-Node   Path\n"
-                "unix  2      [ ACC ]     STREAM     LISTENING     12345    /run/systemd/private\n"
-                "unix  2      [ ACC ]     STREAM     LISTENING     12346    /var/run/mysqld/mysqld.sock\n"
-                "unix  2      [ ACC ]     STREAM     LISTENING     12347    /run/sshd.sock"
-            )
+            return None # Fallback to LLM
+            # if "-tuln" in flags or ("-t" in flags and "-u" in flags and "-l" in flags and "-n" in flags):
+            #     return (
+            #         "Active Internet connections (only servers)\n"
+            #         "Proto Recv-Q Send-Q Local Address           Foreign Address         State\n"
+            #         "tcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN\n"
+            #         "tcp        0      0 0.0.0.0:80              0.0.0.0:*               LISTEN\n"
+            #         "tcp        0      0 0.0.0.0:443             0.0.0.0:*               LISTEN\n"
+            #         "tcp        0      0 127.0.0.1:3306          0.0.0.0:*               LISTEN\n"
+            #         "tcp6       0      0 :::22                   :::*                    LISTEN\n"
+            #         "tcp6       0      0 :::80                   :::*                    LISTEN\n"
+            #         "udp        0      0 0.0.0.0:68              0.0.0.0:*\n"
+            #         "udp        0      0 127.0.0.53:53           0.0.0.0:*"
+            #     )
+            # # netstat -an
+            # return (
+            #     "Active Internet connections (servers and established)\n"
+            #     "Proto Recv-Q Send-Q Local Address           Foreign Address         State\n"
+            #     "tcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN\n"
+            #     "tcp        0      0 0.0.0.0:80              0.0.0.0:*               LISTEN\n"
+            #     "tcp        0      0 0.0.0.0:443             0.0.0.0:*               LISTEN\n"
+            #     "tcp        0      0 127.0.0.1:3306          0.0.0.0:*               LISTEN\n"
+            #     "tcp        0      0 192.168.1.10:22         192.168.1.100:52341     ESTABLISHED\n"
+            #     "tcp        0      0 192.168.1.10:80         192.168.1.50:43210      TIME_WAIT\n"
+            #     "tcp        0      0 192.168.1.10:22         10.0.0.5:55555          ESTABLISHED\n"
+            #     "tcp6       0      0 :::22                   :::*                    LISTEN\n"
+            #     "tcp6       0      0 :::80                   :::*                    LISTEN\n"
+            #     "udp        0      0 0.0.0.0:68              0.0.0.0:*\n"
+            #     "udp        0      0 127.0.0.53:53           0.0.0.0:*\n"
+            #     "Active UNIX domain sockets (servers and established)\n"
+            #     "Proto RefCnt Flags       Type       State         I-Node   Path\n"
+            #     "unix  2      [ ACC ]     STREAM     LISTENING     12345    /run/systemd/private\n"
+            #     "unix  2      [ ACC ]     STREAM     LISTENING     12346    /var/run/mysqld/mysqld.sock\n"
+            #     "unix  2      [ ACC ]     STREAM     LISTENING     12347    /run/sshd.sock"
+            # )
 
         if cmd == "ss":
             if "-tuln" in flags or ("-t" in flags and "-u" in flags and "-l" in flags and "-n" in flags):
@@ -664,10 +669,12 @@ class ShellEmulator:
 
         # ========== Process Commands ==========
         if cmd == "ps":
-            return self._handle_ps(flags, positional)
+            return None # Fallback to LLM
+            # return self._handle_ps(flags, positional)
 
         if cmd == "top":
-            return self._handle_top(flags)
+            return None # Fallback to LLM
+            # return self._handle_top(flags)
 
         if cmd == "lsof":
             return (

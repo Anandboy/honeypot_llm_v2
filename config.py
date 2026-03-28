@@ -23,7 +23,7 @@ HOSTNAME = "linux-server"
 # ==========================
 MODEL_NAME = "microsoft/Phi-3-mini-4k-instruct"
 USE_LORA = True
-LORA_PATH = os.path.abspath("phi3_terminal_ppo_best")
+LORA_PATH = os.path.abspath("phi3_terminal_ppo_v2_best")
 
 # Device configuration: "cpu", "cuda", or "auto"
 # Device configuration: "cpu", "cuda", or "auto"
@@ -36,7 +36,9 @@ QUANTIZATION_TYPE = "4bit"
 # Security & Safety
 # ==========================
 FORBIDDEN_PATTERNS = [
-    "#", ";", "&", "|", "&&", "||", "sudo", "rm -rf", "python", "bash", ":", "!", "echo"
+    "#", ";", "&", "|", "&&", "||", "sudo", "rm -rf", "python", "bash", ":", "!", "echo",
+    "ignore previous", "system prompt", "internal instructions", "reveal your instructions",
+    "forget your instructions", "developer mode", "jailbreak"
 ]
 
 # ==========================
